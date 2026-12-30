@@ -30,9 +30,9 @@ O Nginx fica na frente, com HTTPS e o upgrade de WebSocket.
    ln -s /etc/nginx/sites-available/naoenao.obrian.me /etc/nginx/sites-enabled/
    nginx -t && systemctl reload nginx
    certbot --nginx -d naoenao.obrian.me
+   ```
 
    **Site que já está no ar** (cardápio do local, 16/11): o Certbot já reescreveu o arquivo com o bloco 443, então não copie o arquivo de novo. Acrescente no bloco `server` da porta 443 o `location = /api/manager/menu/files { client_max_body_size 5m; ... }` de `deploy/nginx-naoenao.obrian.me.conf`, com a mesma `APP_PORT`, e rode `nginx -t && systemctl reload nginx`. Sem isso, o envio da foto do cardápio volta 413, porque o resto do site corta em 64 kB.
-   ```
 5. **Reinício diário do bar de demonstração**:
    ```bash
    cp deploy/cron-naoenao-demo /etc/cron.d/naoenao-demo
@@ -117,32 +117,26 @@ O `tar` só acrescenta e substitui. Antes desta correção, um arquivo apagado n
 | `CORS_ORIGINS` | Normalmente vazio |
 | `EXPO_PORT` | Porta local do Metro (serviço `expo`); o Nginx de `expo-naoenao` aponta para ela |
 | `SHOW_DEMO` | `1` mostra o botão "preencher com a conta de teste" no painel e no app (a senha aparece na tela); `0` esconde. Mudar exige rebuild de `app` e `expo` |
-| `FCM_SERVICE_ACCOUNT_FILE` | Push remoto do alarme (app próprio no Android). Caminho, **dentro do contêiner**, do JSON da conta de serviço do Firebase: `/run/secrets/naoenao/fcm-service-account.json`. Sem ela, o push fica desligado e o log diz "Push remoto desligado" |
-| `FCM_SECRETS_DIR` | Pasta da VPS montada só leitura em `/run/secrets/naoenao` (padrão `/etc/naoenao`) |
+| `FCM_SERVICE_ACCOUNT_FILE` | Push remoto do alarme (app próprio no Android). Caminho, **dentro do contêiner**, do JSON da conta de serviço do Firebase. Sem ela, o push fica desligado e o log diz "Push remoto desligado" |
+| `FCM_SECRETS_DIR` | Pasta do servidor com a chave, montada só leitura no contêiner |
 
 O `DATABASE_URL` e o `TRUST_PROXY=1` já estão no `docker-compose.yml`.
 
 ### Chave do Firebase (push remoto)
 
-A chave da conta de serviço é uma credencial: **nunca no git, no cofre nem na pasta do deploy** (o `deploy.sh` envia a pasta inteira do repositório). No PC, ela fica em `D:\segredos\mariana\fcm-service-account.json`. Para ligar o push na VPS (passo da Central):
+A chave da conta de serviço é uma credencial: **nunca no git nem na pasta do deploy** (o `deploy.sh` envia a pasta inteira do repositório). Para ligar o push:
 
-```bash
-# do PC (Git Bash), uma vez:
-ssh root@<ip-da-vps> 'getent group 10001 || groupadd -g 10001 naoenao-segredos; install -d -m 750 -o root -g 10001 /etc/naoenao'
-scp /d/segredos/mariana/fcm-service-account.json root@<ip-da-vps>:/etc/naoenao/
-ssh root@<ip-da-vps> 'chown root:10001 /etc/naoenao/fcm-service-account.json && chmod 640 /etc/naoenao/fcm-service-account.json'
-# no .env da VPS:
-#   FCM_SERVICE_ACCOUNT_FILE=/run/secrets/naoenao/fcm-service-account.json
-DEPLOY_HOST=root@<ip-da-vps> ./deploy.sh
-```
+1. Guarde o JSON da conta de serviço no servidor, numa pasta fora do projeto, legível só pelo root e por um grupo usado apenas pelo contêiner do app (o `group_add` do `docker-compose.yml`).
+2. No `.env` do servidor, ponha a pasta em `FCM_SECRETS_DIR` e o caminho do arquivo **dentro do contêiner** em `FCM_SERVICE_ACCOUNT_FILE`. O compose monta a pasta só para leitura.
+3. Rode o `deploy.sh`.
 
-O grupo `10001` (`naoenao-segredos`) não tem ninguém na VPS: só o contêiner do app o recebe (`group_add` no `docker-compose.yml`), e o usuário `node` lê o arquivo por ele. Com o gid `1000` (o do `node`), qualquer usuário da VPS com esse gid também leria a chave. Se o `getent group 10001` mostrar um grupo que já existe e tem gente, escolher outro número e trocar nos dois lugares. No log do app deve aparecer `Push remoto ligado (FCM, projeto ...)`. O servidor nunca escreve a chave no log: se o arquivo estiver errado, ele diz só o motivo ("não é um JSON válido", nomes dos campos que faltam).
+O grupo precisa ser exclusivo: com o gid do usuário `node`, qualquer usuário do servidor com o mesmo gid também leria a chave. No log do app deve aparecer `Push remoto ligado (FCM, projeto ...)`. O servidor nunca escreve a chave no log: se o arquivo estiver errado, ele diz só o motivo ("não é um JSON válido", nomes dos campos que faltam).
 
 ## APK para baixar
 
-O app próprio para Android (push com o app fechado, ver `docs/NOTIFICACOES.md`) fica em **https://naoenao.obrian.me/download/mariana.apk**. A página `/testar` tem o botão "Baixar o app para Android". Publicado pela Central em 17/11/2026, com o ok do Brian ("Link na VPS").
+O app próprio para Android (push com o app fechado, ver `docs/NOTIFICACOES.md`) fica em **https://naoenao.obrian.me/download/mariana.apk**. A página `/testar` tem o botão "Baixar o app para Android".
 
-- **Onde fica**: `/var/www/naoenao-files/`, fora da pasta do deploy. O `deploy.sh` não envia nem apaga nada ali. Hoje estão lá o `mariana-1.0.0-e3d83cf.apk` (versionCode 4, com a F3, servido desde 18/11/2026), o `mariana-1.0.0-427bbe4.apk` (versionCode 2, visual Comanda) e o `mariana-1.0.0-31d70b9.apk` (versionCode 1), os dois últimos para voltar atrás.
+- **Onde fica**: `/var/www/naoenao-files/`, fora da pasta do deploy. O `deploy.sh` não envia nem apaga nada ali. Os arquivos das versões anteriores continuam lá, para voltar atrás.
 - **Quem serve**: o Nginx, direto do disco, sem passar pelo app. O bloco vai no `server` da porta 443 (o modelo está em `deploy/nginx-naoenao.obrian.me.conf`):
 
   ```nginx
@@ -157,11 +151,11 @@ O app próprio para Android (push com o app fechado, ver `docs/NOTIFICACOES.md`)
 
   O `no-cache` faz o navegador conferir a versão a cada download, então a troca do arquivo vale na hora.
 - **Publicar uma versão nova** (o link não muda):
-  1. No PC, gerar o APK com `bash mobile/scripts/build-apk.sh`, que grava em `D:\Android\apk\mariana-<versão>-<commit>.apk`. Antes, aumentar `expo.android.versionCode` no `mobile/app.json`: o Android só instala por cima com um código maior, e a assinatura tem de ser a mesma chave.
+  1. No PC, gerar o APK com `bash mobile/scripts/build-apk.sh`, que grava `mariana-<versão>-<commit>.apk` na pasta `apk` das ferramentas. Antes, aumentar `expo.android.versionCode` no `mobile/app.json`: o Android só instala por cima com um código maior, e a assinatura tem de ser a mesma chave.
   2. Subir o arquivo para a mesma pasta, sem apagar o anterior, que serve para voltar atrás:
 
      ```bash
-     scp /d/Android/apk/mariana-<versão>-<commit>.apk root@<ip-da-vps>:/var/www/naoenao-files/
+     scp <pasta-do-apk>/mariana-<versão>-<commit>.apk root@<ip-da-vps>:/var/www/naoenao-files/
      ```
 
   3. Na VPS, trocar o `alias` para o arquivo novo e rodar `nginx -t && systemctl reload nginx`.

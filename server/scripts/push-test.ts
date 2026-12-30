@@ -1,4 +1,4 @@
-// Teste do push de ponta a ponta, do PC, antes do deploy (sugestão da Central, 17/11/2026):
+// Teste do push de ponta a ponta, do PC, antes do deploy:
 // manda um alarme direto ao FCM para o token de um aparelho, com a mesma
 // mensagem que o servidor manda num alerta de verdade.
 //
@@ -9,7 +9,7 @@
 //   - o token aparece nos Ajustes do app próprio, para quem é da gerência ("Teste do push");
 //   - --repetir manda também as 5 repetições (20, 40, 60, 90 e 120 s), com o mesmo tag:
 //     no celular, cada uma substitui a anterior em vez de empilhar;
-//   - a chave vem de FCM_SERVICE_ACCOUNT_FILE (padrão D:/segredos/mariana/fcm-service-account.json).
+//   - a chave vem de FCM_SERVICE_ACCOUNT_FILE (caminho do JSON da conta de serviço).
 // O script nunca mostra a chave; mostra só o resultado de cada envio.
 import { ALARM_REPEAT_AT_S, type Alert } from '@nenm/shared';
 import { createFcmSender, messageData, readServiceAccount } from '../src/push';
@@ -23,7 +23,11 @@ if (!token || !/^[A-Za-z0-9_:-]{20,4096}$/.test(token)) {
   process.exit(2);
 }
 
-const file = process.env.FCM_SERVICE_ACCOUNT_FILE ?? 'D:/segredos/mariana/fcm-service-account.json';
+const file = process.env.FCM_SERVICE_ACCOUNT_FILE;
+if (!file) {
+  console.error('Defina FCM_SERVICE_ACCOUNT_FILE com o caminho do JSON da conta de serviço.');
+  process.exit(2);
+}
 const account = readServiceAccount(file);
 const sender = createFcmSender({ account, validateOnly: validate ? { topic: 'mariana-validacao' } : undefined });
 

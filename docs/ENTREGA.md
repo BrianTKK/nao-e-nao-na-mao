@@ -2,9 +2,9 @@
 
 O projeto se chamava **Não é Não na Mão** até 16/11/2026.
 
-Atualizado a cada fatia. Legenda: ✅ feito e testado · 🟡 parcial · ⬜ falta.
+Legenda: ✅ feito e testado · 🟡 parcial · ⬜ falta. F3 é a última fatia de desenvolvimento.
 
-Última atualização: **F3** (18/11/2026). A F3 está commitada na `main` do repositório público (https://github.com/BrianTKK/nao-e-nao-na-mao); as correções das revisões estão em `a18433d`, `29f9dea`, `c62115f` e `0933077`. O servidor, o site e o app com a F3 estão publicados desde 18/11/2026: o app pelo Expo Go e o APK `versionCode` 4 no link público. O alarme foi testado num celular no mesmo dia. A entrega é em 19/11/2026.
+Retrato de 18/11/2026, véspera da entrega. O servidor, o site e o app (Expo Go e APK `versionCode` 4) foram publicados nesse dia, e o alarme foi testado num celular.
 
 ## O que foi testado e o que não foi
 
@@ -238,7 +238,7 @@ Correções feitas na rodada de acessibilidade da F3:
 | 5 | Design visual, hierarquia, consistência | Visual "Comanda" e tokens compartilhados | 🟡 |
 | 6 | Motion design | Ver motion | 🟡 |
 | 7 | Acessibilidade e responsividade | Ver acessibilidade e reflow | 🟡 |
-| 8 | Qualidade técnica, código, deploy funcionando | 167 testes e typecheck, quatro verificadores de ponta a ponta, F3 commitada, revisada e publicada no servidor e no site (18/11/2026); falta publicar o app (`versionCode` 4) | 🟡 |
+| 8 | Qualidade técnica, código, deploy funcionando | 167 testes e typecheck, quatro verificadores de ponta a ponta, F3 revisada e publicada no servidor, no site e no app (18/11/2026) | ✅ |
 | 9 | ODS justificado | PDF | 🟡 |
 | 10 | GitHub e documentação | Repositório público, README, este checklist; faltam os integrantes no README | 🟡 |
 | 11 | Vídeo-pitch e argumentação | Roteiro | ⬜ |

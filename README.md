@@ -2,7 +2,7 @@
 
 > Pedido de ajuda discreto em bar e casa noturna. A mulher lê o QR code do local e pede ajuda pelo navegador, sem login e sem instalar nada. O celular da equipe toca na hora.
 
-Projeto da **Global Solution CitizenTech** (FIAP). Antes se chamava "Não é Não na Mão" (renomeado em 16/11/2026); o endereço e o nome do repositório ainda levam o nome antigo.
+Projeto da **Global Solution CitizenTech** (FIAP). Protótipo acadêmico, de novembro de 2026. O primeiro nome foi "Não é Não na Mão", que ficou no endereço do site e no do repositório.
 
 | | |
 | --- | --- |
@@ -14,7 +14,11 @@ Projeto da **Global Solution CitizenTech** (FIAP). Antes se chamava "Não é Nã
 
 ## Integrantes
 
-⬜ PREENCHER: nomes completos e RMs, em ordem alfabética
+Projeto feito em grupo.
+
+- Brian Henrique Dantas Portela
+
+Os outros nomes entram com a autorização de cada pessoa.
 
 ## O problema e a solução
 
@@ -76,7 +80,7 @@ Observação: no Expo Go do Android o alarme só chega com o app aberto ou em se
 
 ### Opção 2: APK Android (app próprio, com push)
 
-1. No celular Android, abra **https://naoenao.obrian.me/testar** e toque em "Baixar o app para Android" (o link direto está na mesma página). O link público entrega o `versionCode` 4, com a F3, e instala por cima das versões anteriores.
+1. No celular Android, abra **https://naoenao.obrian.me/testar** e toque em "Baixar o app para Android" (o link direto está na mesma página). O link público entrega o `versionCode` 4 e instala por cima das versões anteriores.
 2. Abra o arquivo e permita "instalar apps desconhecidos" para o navegador, quando o Android pedir.
 3. Entre com o botão de conta de teste e aceite as notificações. Para o alarme passar pelo "Não perturbe", permita isso nos ajustes do canal "Alertas (alarme)".
 
@@ -123,14 +127,14 @@ npm run test:offline -w mobile  # fila de toques sem sinal no app
 npm run test:a11y -w mobile  # acessibilidade do app, pelo Expo web
 ```
 
-Estado em 18/11/2026: a F3 está commitada na `main` deste repositório, que é público. O servidor, o site e o app com a F3 estão publicados desde 18/11/2026: o app pelo Expo Go e o APK `versionCode` 4 no link público.
+Resultados de 18/11/2026, data da última versão publicada do servidor, do site e do app:
 
 - **`npm test`**: 167 testes automáticos (68 em shared, 13 do banco, 79 do servidor, 7 do deploy), mais o `npm run typecheck`. Cobrem os tokens visuais e o contraste, as funções do banco (token só como hash e com validade, limites, ordem das etapas, bar não age sobre outro bar), a API (login, token falso ou vencido, validação de entrada, limite por IP, tempo real entre salas, push, gerência, idempotência da fila sem sinal) e o script de limpeza do deploy.
 - **`test:reflow`** (Playwright, Chromium): 90 verificações, sem rolagem lateral a 195, 260, 320, 390 e 1440 px, em 18 telas. 195 px é um celular de 390 px com zoom de 200%. Se faltar o navegador, rode antes `npx playwright install chromium`.
 - **`test:a11y` na web**: axe (WCAG 2.1 A e AA) em 18 telas e 3 tamanhos (390x844, 820x1180, 1440x900), mais o menu aberto e o cartão do balcão (60 telas/tamanhos); rodada só com teclado na página dela e no painel, a 390 e 1440 px (604 passos); texto a 200% nas 18 telas a 390 px e espaçamento de texto (WCAG 1.4.12); cartão do balcão com a rede desligada, contra o servidor de verdade (32 conferências).
 - **`test:offline` no app**: 28 verificações da fila sem sinal, com o app aberto no navegador (Expo web) contra o servidor de verdade e a rede cortada pelo Playwright.
 - **`test:a11y` no app**: 463 verificações pelo Expo web, em 13 telas/estados e 3 larguras (390, 260 e 195 px, que simulam fonte grande): axe, nome acessível de todo controle, regiões vivas, alvos de 48 px, texto não cortado, palavra-código inteira e "Reduzir movimento".
-- **Revisão**: a F3 passou por um painel adversarial sobre o diff commitado, com segundo leitor para cada achado. Foram duas rodadas, e os 24 achados confirmados foram corrigidos com teste (`a18433d` e `29f9dea`).
+- **Revisão**: a última fatia passou por duas rodadas de revisão, com segundo leitor para cada achado. Os 24 achados confirmados foram corrigidos com teste (`a18433d` e `29f9dea`).
 - **Não testado**: leitor de tela de verdade (TalkBack, VoiceOver, NVDA; só nomes, papéis e regiões vivas foram conferidos, no código e no navegador); no celular real, só o alarme foi testado (APK `versionCode` 4, app fechado e tela bloqueada, em 18/11/2026): a fila sem sinal, o motion e as fontes não foram vistos em aparelho; fonte grande do sistema Android (simulada por largura de tela); Firefox e Safari; impressão A4.
 
 O estado de cada requisito está em [`docs/ENTREGA.md`](docs/ENTREGA.md), separando o que foi testado do que não foi.
@@ -172,5 +176,5 @@ O detalhe, item por item, está em [`docs/ENTREGA.md`](docs/ENTREGA.md); o alarm
 ## Limites conhecidos
 
 - O push no iPhone não está feito (exige conta paga da Apple); no iOS, o app roda pelo Expo Go.
-- O link público do APK Android entrega o de `versionCode` 4, com a F3, desde 18/11/2026. Foi instalado num celular em 18/11/2026, e o alarme tocou com o app fechado e a tela bloqueada. O que foi testado em celular de verdade e o que não foi está descrito em [`docs/NOTIFICACOES.md`](docs/NOTIFICACOES.md).
+- O link público do APK Android entrega o de `versionCode` 4 desde 18/11/2026. Foi instalado num celular em 18/11/2026, e o alarme tocou com o app fechado e a tela bloqueada. O que foi testado em celular de verdade e o que não foi está descrito em [`docs/NOTIFICACOES.md`](docs/NOTIFICACOES.md).
 - Não há teste com usuárias reais nem pesquisa de campo registrada neste repositório.

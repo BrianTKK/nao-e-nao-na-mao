@@ -83,7 +83,7 @@ Um clipe de 46 s leva cerca de 1 min para gravar e 1 min para montar. Rode um de
 
 ## Onde saem os arquivos
 
-Tudo fora do git, em `D:\Video\Mariana` (ou em `VIDEO_OUT=<pasta>`):
+Tudo fora do git, em `D:\Video\Mariana`, ou na pasta de `VIDEO_OUT`:
 
 | Pasta | O quê |
 | --- | --- |

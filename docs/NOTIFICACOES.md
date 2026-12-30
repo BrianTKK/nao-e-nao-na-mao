@@ -1,6 +1,6 @@
 # Notificações tipo alarme
 
-Pedido do Brian (16/11/2026): "Habilitar notificações no app android e IOS, de preferencia aquelas notificações semelhantes a alarme".
+Objetivo (16/11/2026): notificações no Android e no iOS que toquem como um alarme.
 
 O app roda de dois jeitos:
 
@@ -27,7 +27,7 @@ A palavra-código **não vai na notificação**, porque ela aparece na tela bloq
 
 ## App próprio (APK) com push remoto
 
-Pedido da Central (17/11/2026), depois do teste do Brian em 16/11 no Android pelo Expo Go: com o app aberto, o celular vibrava; minimizado, nenhum aviso chegava.
+Feito em 17/11/2026, depois de um teste no Android pelo Expo Go: com o app aberto, o celular vibrava; minimizado, nenhum aviso chegava.
 
 ### Como funciona
 
@@ -71,13 +71,15 @@ Pedido da Central (17/11/2026), depois do teste do Brian em 16/11 no Android pel
   - O Expo Go continua no canal `alerts-alarm`, com o som padrão.
 - **iOS**: fora desta fatia. O push no iPhone exige APNs, com a conta Apple Developer paga.
 
-### Variáveis e onde ficam as chaves
+### Variáveis e chaves
 
-| O quê | Onde | Observação |
+Nenhuma chave entra no git; o `.gitignore` bloqueia os tipos de arquivo abaixo.
+
+| O quê | Como é lida | Observação |
 | --- | --- | --- |
-| Conta de serviço do Firebase (chave privada) | PC: `D:\segredos\mariana\fcm-service-account.json`. VPS: `/etc/naoenao/fcm-service-account.json`, montada só leitura no contêiner | `FCM_SERVICE_ACCOUNT_FILE=/run/secrets/naoenao/fcm-service-account.json` no `.env` da VPS (ver `docs/DEPLOY.md`). Sem ela, o push fica desligado, com um aviso no log |
-| `google-services.json` (configuração do app no Firebase, pacote `me.obrian.mariana`) | PC: `D:\segredos\mariana\google-services.json` | O `build-apk.sh` aponta para ele por `MARIANA_GOOGLE_SERVICES_FILE`, lida pelo `mobile/app.config.js`, sem copiar para a pasta do projeto. O prebuild o põe em `mobile/android/app/`, fora do git. Sem ele (ou com `MARIANA_SEM_FIREBASE=1`), o APK sai sem push |
-| Chave de assinatura do APK | PC: `D:\segredos\mariana\mariana-release.keystore`, com as senhas em `mariana-release.properties` ao lado | Gerada no PC em 17/11/2026 (RSA 4096, alias `mariana`). **Sem ela, não dá para atualizar o app já instalado por cima**: o Android exige a mesma assinatura. Vale ter uma cópia fora do PC, num lugar seguro e nunca no git |
+| Conta de serviço do Firebase (chave privada) | `FCM_SERVICE_ACCOUNT_FILE`, no `.env` do servidor (ver `docs/DEPLOY.md`) | Sem ela, o push fica desligado, com um aviso no log |
+| `google-services.json` (configuração do app no Firebase, pacote `me.obrian.mariana`) | `MARIANA_GOOGLE_SERVICES_FILE`, que o `build-apk.sh` preenche e o `mobile/app.config.js` lê | O prebuild o põe em `mobile/android/app/`, fora do git. Sem ele (ou com `MARIANA_SEM_FIREBASE=1`), o APK sai sem push |
+| Chave de assinatura do APK | `MARIANA_KEYSTORE_PROPERTIES`, que o `build-apk.sh` preenche | **Sem ela, não dá para atualizar o app já instalado por cima**: o Android exige a mesma assinatura. Guarde uma cópia em lugar seguro |
 
 ### Gerar o APK no PC
 
@@ -85,14 +87,15 @@ Pedido da Central (17/11/2026), depois do teste do Brian em 16/11 no Android pel
 bash mobile/scripts/build-apk.sh
 ```
 
-- As ferramentas ficam no D:, porque o C: tem pouco espaço: JDK 17 (Temurin, da Adoptium) em `D:\Android\jdk-17`, Android SDK em `D:\Android\sdk` e o cache do Gradle em `D:\Android\gradle`.
+- As ferramentas ficam numa pasta só, dada por `MARIANA_TOOLS`: JDK 17 (Temurin, da Adoptium) em `jdk-17`, Android SDK em `sdk` e o cache do Gradle em `gradle`.
+- A pasta com o `google-services.json` e a assinatura vem de `MARIANA_SECRETS`. As duas variáveis podem ficar em `mobile/scripts/build.local.sh`, que não entra no git.
 - A pasta `mobile/android/` é gerada pelo `expo prebuild` e fica fora do git. A assinatura release entra pelo plugin `mobile/plugins/withReleaseSigning.js`, que lê o `.properties` apontado por `MARIANA_KEYSTORE_PROPERTIES`.
-- O APK sai em `D:\Android\apk\mariana-<versão>-<commit>.apk`, só com ARM (`armeabi-v7a` e `arm64-v8a`, os celulares de verdade). `MARIANA_ARCHS` muda isso; com x86, o APK quase dobra.
+- O APK sai em `$MARIANA_TOOLS/apk/mariana-<versão>-<commit>.apk`, só com ARM (`armeabi-v7a` e `arm64-v8a`, os celulares de verdade). `MARIANA_ARCHS` muda isso; com x86, o APK quase dobra.
 - **Caminho longo no Windows**: o `ninja` do CMake 3.22 não passa de 260 caracteres, e um arquivo de objeto do `react-native-gesture-handler` chegou a 354. O plugin `mobile/plugins/withShortObjectPaths.js` resolve sem mexer no registro do Windows:
   - `CMAKE_OBJECT_PATH_MAX=250` faz o CMake encurtar com um hash;
-  - `MARIANA_CXX_DIR` (`D:\Android\cxx`) tira o build nativo de dentro do projeto.
-- O primeiro build leva uns 25 min, porque baixa o Gradle, as dependências, o SDK 37 e o CMake e compila o código nativo. Os seguintes usam o cache em `D:\Android\gradle`.
-- **Espaço no C:**: o build deixa uns 7 GB no C: (`mobile/android/` e as pastas `android/build` e `.cxx` das bibliotecas em `node_modules`). Por isso o script apaga tudo no fim; o próximo build compila o nativo de novo (uns 10 min a mais). `MARIANA_KEEP_BUILD=1` mantém.
+  - `MARIANA_CXX_DIR` (a pasta `cxx` das ferramentas) tira o build nativo de dentro do projeto.
+- O primeiro build leva uns 25 min, porque baixa o Gradle, as dependências, o SDK 37 e o CMake e compila o código nativo. Os seguintes usam o cache do Gradle.
+- **Espaço em disco**: o build deixa uns 7 GB na pasta do projeto (`mobile/android/` e as pastas `android/build` e `.cxx` das bibliotecas em `node_modules`). Por isso o script apaga tudo no fim; o próximo build compila o nativo de novo (uns 10 min a mais). `MARIANA_KEEP_BUILD=1` mantém.
 - Para instalar, baixar em https://naoenao.obrian.me/download/mariana.apk (ou pelo botão da página `/testar`) e abrir, permitindo "instalar apps desconhecidos". Depois:
   - entrar com a conta;
   - aceitar as notificações;
@@ -100,7 +103,7 @@ bash mobile/scripts/build-apk.sh
 
 ### Teste de ponta a ponta, antes do deploy
 
-Sugestão da Central (17/11/2026). Prova a entrega do Firebase sem depender da VPS:
+Prova a entrega do Firebase sem depender da VPS:
 
 1. Instalar o APK e entrar com uma conta da **gerência**.
 2. Em **Ajustes → Teste do push**, compartilhar o token do aparelho com o PC. O token aparece mesmo antes do deploy, quando o servidor no ar ainda não aceita registrá-lo.
@@ -111,7 +114,7 @@ Sugestão da Central (17/11/2026). Prova a entrega do Firebase sem depender da V
    npm run push:test -w server -- <token-do-aparelho> --repetir
    ```
 
-   O script manda a mesma mensagem de um alerta, com as 5 repetições e o mesmo `tag`. Ele lê a chave de `FCM_SERVICE_ACCOUNT_FILE`, por padrão `D:/segredos/mariana/fcm-service-account.json`, e só mostra o resultado de cada envio.
+   O script manda a mesma mensagem de um alerta, com as 5 repetições e o mesmo `tag`. Ele lê a chave do arquivo apontado por `FCM_SERVICE_ACCOUNT_FILE` e só mostra o resultado de cada envio.
 5. **Passou** se:
    - tocou como alarme, com o som da Mariana e a vibração longa, com o app fechado;
    - cada repetição substituiu a anterior na bandeja, em vez de empilhar;
@@ -135,7 +138,7 @@ Sugestão da Central (17/11/2026). Prova a entrega do Firebase sem depender da V
     - sem a conta de serviço, o push desliga sem a chave no log;
   - todos os testes do repositório passam (100: 20 do shared, 13 do banco, 60 do servidor e 7 do deploy), e o typecheck dos quatro pacotes também;
   - uma revisão sobre o diff, com cada achado verificado por um segundo leitor. Ela achou 7 defeitos reais, todos corrigidos. Um oitavo foi refutado: "com o app aberto, o push toca de novo". No `expo-notifications` 58.1.9, o `NotificationsHandler` não mostra mensagem só de dados com o app aberto;
-  - **com o Google de verdade**, usando a conta de serviço de `D:\segredos\mariana`:
+  - **com o Google de verdade**, usando a conta de serviço do projeto:
     - o OAuth devolveu o token de acesso (200);
     - um envio `validate_only` a um token falso foi aceito na autenticação e recusado só pelo token (400 `INVALID_ARGUMENT`). A API do FCM está ligada e a conta tem permissão;
   - o `google-services.json` é do mesmo projeto (`mariana-c86f0`) e do pacote `me.obrian.mariana`;
@@ -143,7 +146,6 @@ Sugestão da Central (17/11/2026). Prova a entrega do Firebase sem depender da V
   - o `expo prebuild` gera o `android/` com o som em `res/raw`, o `google-services.json` e a assinatura release;
   - o Gradle 9.4.1 baixou e configurou o projeto;
   - o `push:test` do PC chegou ao FCM de verdade: com um token falso, a resposta foi 400, a recusa do token.
-- **Licença do Android SDK**: aceita pela Central em 17/11/2026, com o ok do Brian dado na Central ("Sim, aceitar"). Depois disso, o Gradle baixou sozinho o SDK 37, o build-tools e o CMake.
 - **APK gerado e conferido** (17/11/2026):
   - assinado pela chave da Mariana (`CN=Mariana, O=GS CitizenTech`, `apksigner verify`);
   - pacote `me.obrian.mariana`, versão 1.0.0 (código 1), alvo Android 16 (SDK 36), mínimo Android 7 (SDK 24);
@@ -156,10 +158,10 @@ Sugestão da Central (17/11/2026). Prova a entrega do Firebase sem depender da V
     - o registro de um token, que respondeu `pushEnabled: true`;
     - um alerta novo, que o servidor mandou ao FCM de verdade;
     - o FCM recusou o token falso (sem celular não há token de verdade), e o servidor o apagou sozinho ("1 token(s) inválido(s) apagado(s)").
-- **Emulador Android**: não deu. A virtualização está desligada no firmware (BIOS) deste PC ("Virtualização Habilitada no Firmware: Não", no `systeminfo`), e o emulador precisa dela. Ligar é mudança de BIOS, coisa do Brian, se ele quiser.
-- **Publicado na VPS** (17/11/2026, pela Central, com o ok do Brian: "Sim, publicar"):
+- **Emulador Android**: não usado, porque o PC de desenvolvimento está sem virtualização.
+- **Publicado na VPS** (17/11/2026):
   - deploy de `31ad9bf`, com a migração 007 aplicada;
-  - a chave da conta de serviço em `/etc/naoenao`, com dono `root:naoenao-segredos` e modo 640, e o `FCM_SERVICE_ACCOUNT_FILE` no `.env`;
+  - a chave da conta de serviço fora da pasta do projeto, com leitura só para o contêiner do app;
   - o log do app diz "Push remoto ligado (FCM, projeto mariana-c86f0)";
   - o APK pode ser baixado em https://naoenao.obrian.me/download/mariana.apk (ver `docs/DEPLOY.md`, "APK para baixar") e pelo botão da página `/testar`.
 - **Testado num celular em 18/11/2026**, com o APK `versionCode` 4 baixado pelo link: app fechado, tela bloqueada, alerta criado pelo QR code e toque na notificação, que abre o alerta e marca "Visto". Nas palavras de quem testou: "Deu certo o alarme". É o primeiro push saindo da VPS até um aparelho de verdade.

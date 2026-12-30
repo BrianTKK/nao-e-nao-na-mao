@@ -1,5 +1,5 @@
 // O app.json com uma coisa a mais: o google-services.json do Firebase, que fica
-// fora do repositório (no PC, em D:\segredos\mariana). O build aponta para ele
+// fora do repositório. O build aponta para ele
 // por MARIANA_GOOGLE_SERVICES_FILE, sem copiar para a pasta do projeto; o
 // prebuild o põe em android/app/, que também fica fora do git.
 // Sem a variável, o APK sai igual, com o push desligado e o alarme só pelo

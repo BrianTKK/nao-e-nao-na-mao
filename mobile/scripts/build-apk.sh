@@ -1,20 +1,23 @@
 #!/usr/bin/env bash
-# Gera o APK release da Mariana no PC, com as ferramentas no D: (o C: tem pouco espaço).
+# Gera o APK release da Mariana no PC.
 # Uso (Git Bash): bash mobile/scripts/build-apk.sh
 #
 # - Ferramentas: JDK 17 em $TOOLS/jdk-17, Android SDK em $TOOLS/sdk, cache do
-#   Gradle em $TOOLS/gradle. Padrão TOOLS=/d/Android.
-# - Segredos, fora do repositório e do cofre (padrão SECRETS=/d/segredos/mariana):
+#   Gradle em $TOOLS/gradle. A pasta vem de MARIANA_TOOLS.
+# - Chaves, fora do repositório, na pasta de MARIANA_SECRETS (opcional):
 #   google-services.json (Firebase; sem ele, ou com MARIANA_SEM_FIREBASE=1, o APK sai sem push) e
 #   mariana-release.properties (assinatura; sem ele, o APK sai com a chave de depuração).
 # - Saída: $TOOLS/apk/mariana-<versão>-<commit>.apk
 # - Para o PC seguir usável durante o build: MARIANA_NICE=1 roda o Gradle e o que ele abre em
 #   prioridade baixa, e MARIANA_MAX_WORKERS=2 limita os processos do Gradle. Fica mais lento.
+# - As variáveis podem ficar em mobile/scripts/build.local.sh, que não entra no git.
 # Detalhes em docs/NOTIFICACOES.md.
 set -euo pipefail
 
-TOOLS="${MARIANA_TOOLS:-/d/Android}"
-SECRETS="${MARIANA_SECRETS:-/d/segredos/mariana}"
+LOCAL="$(dirname "$0")/build.local.sh"
+[ -f "$LOCAL" ] && . "$LOCAL"
+TOOLS="${MARIANA_TOOLS:?defina MARIANA_TOOLS, a pasta com jdk-17, sdk e gradle}"
+SECRETS="${MARIANA_SECRETS:-}"
 export JAVA_HOME="$TOOLS/jdk-17"
 export ANDROID_HOME="$TOOLS/sdk"
 export GRADLE_USER_HOME="$TOOLS/gradle"
@@ -72,11 +75,11 @@ BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
 "$BUILD_TOOLS/apksigner.bat" verify --print-certs "$OUT" | grep -E "certificate (DN|SHA-256)" || true
 echo "APK: $OUT ($(du -h "$OUT" | cut -f1))"
 
-# O C: tem pouco espaço: o build deixa ~7 GB nele (android/ e as pastas android/build e
+# O build deixa ~7 GB no projeto (android/ e as pastas android/build e
 # .cxx das bibliotecas em node_modules). Tudo isso se recria no próximo build, que fica mais
 # lento (o nativo compila de novo). MARIANA_KEEP_BUILD=1 mantém.
 if [ "${MARIANA_KEEP_BUILD:-0}" != "1" ]; then
   find ../node_modules node_modules -maxdepth 4 -type d \( -path "*/android/build" -o -path "*/android/.cxx" \) -prune -exec rm -rf {} + 2>/dev/null || true
   rm -rf android
-  echo "Limpeza: saída do build apagada do C: (MARIANA_KEEP_BUILD=1 mantém)."
+  echo "Limpeza: saída do build apagada (MARIANA_KEEP_BUILD=1 mantém)."
 fi
