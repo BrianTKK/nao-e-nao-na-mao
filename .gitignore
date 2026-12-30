@@ -12,6 +12,7 @@ web-build/
 google-services.json
 service-account*.json
 fcm-service-account*.json
+*firebase-adminsdk*.json
 *-release.properties
 mobile/scripts/build.local.sh
 *.keystore

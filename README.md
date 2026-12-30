@@ -94,7 +94,7 @@ O APK não está nas lojas e só tem Android; no iPhone, use o Expo Go. A geraç
 
 ## Rodar tudo no PC
 
-Requisitos: Node 20 ou mais novo (testado no 24) e, para o celular, o Expo Go (SDK 58). Não precisa de Docker: sem `DATABASE_URL`, o servidor usa o mesmo PostgreSQL embutido (PGlite).
+Requisitos: Node 22.13 ou mais novo (testado no 24) e, para o celular, o Expo Go (SDK 58). Não precisa de Docker: sem `DATABASE_URL`, o servidor usa o mesmo PostgreSQL embutido (PGlite).
 
 ```bash
 npm install

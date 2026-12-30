@@ -38,7 +38,7 @@ Retrato de 18/11/2026, véspera da entrega. O servidor, o site e o app (Expo Go 
 | Ator | Plataforma | Estado |
 | --- | --- | --- |
 | Mulher no bar | **Só a web**, pelo QR code (`/q/<código>`), sem login e sem instalar nada | ✅ Ligada ao servidor; testada no navegador, com axe, teclado e texto a 200% |
-| Quem vai até ela (garçom, segurança) | **App**: recebe o alerta, abre o alerta (o "Visto" é automático), toca em "Estou indo" e "Encerrar" com o desfecho | 🟡 Ligado ao servidor, com o estado da conexão e a fila de toques sem sinal (F3). Testado no Expo web; falta o celular |
+| Quem vai até ela (garçom, segurança) | **App**: recebe o alerta, abre o alerta (o "Visto" é automático), toca em "Estou indo" e "Encerrar" com o desfecho | 🟡 Ligado ao servidor, com o estado da conexão e a fila de toques sem sinal (F3). Testado no Expo web; no celular, só o alarme |
 | Quem coordena e prova (gerência, caixa) | **Web** (`/painel`): quadro ao vivo, direcionar ou assumir, cadastro da equipe e dos locais, QR codes, histórico, tempo de resposta e relatório do mês | ✅ Testado no navegador e pela API |
 | Integração | Web da mulher → app da equipe → web da gerência, com a volta à página dela | ✅ Testada no PC nas três telas, à mão e em teste automático; medida em produção na F1 (69 ms até o app e o painel, 99 ms na volta) |
 
@@ -46,9 +46,9 @@ Retrato de 18/11/2026, véspera da entrega. O servidor, o site e o app (Expo Go 
 
 | Item | Estado | Onde / observação |
 | --- | --- | --- |
-| React Native funcional | 🟡 | `mobile/` (Expo SDK 58, Expo Router), ligado à API. Testado no Expo web; falta o celular |
+| React Native funcional | 🟡 | `mobile/` (Expo SDK 58, Expo Router), ligado à API. Testado no Expo web; no celular, só o alarme |
 | App acessível no celular de qualquer pessoa, sem PC | ✅ | Expo Go pela página `/testar` e APK próprio em https://naoenao.obrian.me/download/mariana.apk. O link entrega o `versionCode` 4, com a F3, desde 18/11/2026. O APK `versionCode` 4 foi instalado num celular em 18/11/2026, e o alarme tocou com o app fechado |
-| APK Android próprio, com push | 🟡 | Gerado e assinado no PC (`mobile/scripts/build-apk.sh`), conferido com `apksigner`. Instalação, som, vibração e aviso com o app fechado: **não testados em celular** (ver `NOTIFICACOES.md`) |
+| APK Android próprio, com push | 🟡 | Gerado e assinado no PC (`mobile/scripts/build-apk.sh`), conferido com `apksigner`. Num celular, foram testados a instalação e o alarme com o app fechado e a tela bloqueada; o que falta está em `NOTIFICACOES.md` |
 | Navegação seguindo a jornada | 🟡 | Login → alertas → alerta ("Visto" automático, Estou indo, desfecho) → ajustes |
 | Fila de toques sem sinal | ✅ no navegador, 🟡 no celular | O "Visto" (automático ao abrir o alerta), o "Estou indo" e o "Encerrar" ficam guardados no aparelho e saem na ordem quando a conexão volta. A tela mostra, com ícone de Wi-Fi riscado e texto, "Sem sinal: vai enviar quando voltar", e o estado "A caminho, ainda não enviado". Arquivos: `shared/src/data/outbox.ts`, `mobile/src/data/outbox.ts`. Testada por `test:offline` (28 verificações) |
 | Motion com função clara | ✅ no navegador, 🟡 no celular | Pulso do alerta novo, botão que encolhe, cartões com fade e, na F3, a mudança de estado no detalhe (`mobile/src/components/StatusSteps.tsx`). Falta ver no celular |

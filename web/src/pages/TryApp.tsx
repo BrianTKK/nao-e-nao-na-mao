@@ -119,7 +119,7 @@ export function TryApp() {
             <Link to={`/q/${restroom.code}`}>Página que a mulher abre pelo QR do bar</Link>: sem login e sem instalar nada.
           </li>
           <li>
-            <Link to="/painel">Painel da gerência</Link>: quadro ao vivo, equipe, QR codes e relatório (login de gerência, também com o Brian).
+            <Link to="/painel">Painel da gerência</Link>: quadro ao vivo, equipe, QR codes e relatório (há um botão com a conta de teste da gerência).
           </li>
         </ul>
       </section>

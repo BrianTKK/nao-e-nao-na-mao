@@ -67,8 +67,7 @@ O serviço `expo` do compose roda o Metro em modo de produção (`--no-dev --min
    - **O resto**: 404.
 5. **Conferir**:
    ```bash
-   curl -s -o /dev/null -w "%{http_code} %{content_type}
-" -H "expo-platform: android" -H "accept: multipart/mixed,application/expo+json" https://expo-naoenao.obrian.me/
+   curl -s -o /dev/null -w "%{http_code} %{content_type}\n" -H "expo-platform: android" -H "accept: multipart/mixed,application/expo+json" https://expo-naoenao.obrian.me/
    ```
    A resposta esperada é `200 multipart/mixed`. Depois disso, `https://expo-naoenao.obrian.me/json/list` deve responder 403. Por fim, leia o QR de `/testar` com o Expo Go (SDK 58).
 
@@ -118,13 +117,13 @@ O `tar` só acrescenta e substitui. Antes desta correção, um arquivo apagado n
 | `EXPO_PORT` | Porta local do Metro (serviço `expo`); o Nginx de `expo-naoenao` aponta para ela |
 | `SHOW_DEMO` | `1` mostra o botão "preencher com a conta de teste" no painel e no app (a senha aparece na tela); `0` esconde. Mudar exige rebuild de `app` e `expo` |
 | `FCM_SERVICE_ACCOUNT_FILE` | Push remoto do alarme (app próprio no Android). Caminho, **dentro do contêiner**, do JSON da conta de serviço do Firebase. Sem ela, o push fica desligado e o log diz "Push remoto desligado" |
-| `FCM_SECRETS_DIR` | Pasta do servidor com a chave, montada só leitura no contêiner |
+| `FCM_SECRETS_DIR` | Pasta do servidor com a chave, montada só leitura no contêiner (o padrão está no `docker-compose.yml`) |
 
 O `DATABASE_URL` e o `TRUST_PROXY=1` já estão no `docker-compose.yml`.
 
 ### Chave do Firebase (push remoto)
 
-A chave da conta de serviço é uma credencial: **nunca no git nem na pasta do deploy** (o `deploy.sh` envia a pasta inteira do repositório). Para ligar o push:
+A chave da conta de serviço é uma credencial: **nunca no git nem na pasta do deploy** (o `deploy.sh` envia tudo o que o `.gitignore` não bloqueia). Para ligar o push:
 
 1. Guarde o JSON da conta de serviço no servidor, numa pasta fora do projeto, legível só pelo root e por um grupo usado apenas pelo contêiner do app (o `group_add` do `docker-compose.yml`).
 2. No `.env` do servidor, ponha a pasta em `FCM_SECRETS_DIR` e o caminho do arquivo **dentro do contêiner** em `FCM_SERVICE_ACCOUNT_FILE`. O compose monta a pasta só para leitura.
@@ -151,7 +150,7 @@ O app próprio para Android (push com o app fechado, ver `docs/NOTIFICACOES.md`)
 
   O `no-cache` faz o navegador conferir a versão a cada download, então a troca do arquivo vale na hora.
 - **Publicar uma versão nova** (o link não muda):
-  1. No PC, gerar o APK com `bash mobile/scripts/build-apk.sh`, que grava `mariana-<versão>-<commit>.apk` na pasta `apk` das ferramentas. Antes, aumentar `expo.android.versionCode` no `mobile/app.json`: o Android só instala por cima com um código maior, e a assinatura tem de ser a mesma chave.
+  1. No PC, gerar o APK com `bash mobile/scripts/build-apk.sh`, com `MARIANA_TOOLS` e `MARIANA_SECRETS` definidas (sem a segunda, ele sai sem push e com a assinatura de depuração, e não instala por cima), que grava `mariana-<versão>-<commit>.apk` na pasta `apk` das ferramentas. Antes, aumentar `expo.android.versionCode` no `mobile/app.json`: o Android só instala por cima com um código maior, e a assinatura tem de ser a mesma chave.
   2. Subir o arquivo para a mesma pasta, sem apagar o anterior, que serve para voltar atrás:
 
      ```bash

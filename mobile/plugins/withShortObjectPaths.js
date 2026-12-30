@@ -5,7 +5,7 @@
 // registro do Windows (LongPathsEnabled), vistas em 17/11/2026:
 // - CMAKE_OBJECT_PATH_MAX=250: o CMake troca por um hash o pedaço do caminho que
 //   passar do limite (no Android ele não vem definido);
-// - com MARIANA_CXX_DIR (o build-apk.sh põe D:\Android\cxx), a pasta do build
+// - com MARIANA_CXX_DIR (o build-apk.sh põe a pasta cxx das ferramentas), a pasta do build
 //   nativo sai de mobile/android/app/.cxx para um caminho curto, e o hash cabe com folga.
 // Ver docs/NOTIFICACOES.md.
 const { withAppBuildGradle } = require('expo/config-plugins');

@@ -16,7 +16,7 @@ set -euo pipefail
 
 LOCAL="$(dirname "$0")/build.local.sh"
 [ -f "$LOCAL" ] && . "$LOCAL"
-TOOLS="${MARIANA_TOOLS:?defina MARIANA_TOOLS, a pasta com jdk-17, sdk e gradle}"
+TOOLS="${MARIANA_TOOLS:?defina MARIANA_TOOLS, a pasta com jdk-17, sdk e gradle (e MARIANA_SECRETS, para o push e a assinatura)}"
 SECRETS="${MARIANA_SECRETS:-}"
 export JAVA_HOME="$TOOLS/jdk-17"
 export ANDROID_HOME="$TOOLS/sdk"
@@ -44,7 +44,7 @@ if [ -f "$SECRETS/mariana-release.properties" ]; then
   export MARIANA_KEYSTORE_PROPERTIES
   echo "Assinatura: chave release da Mariana."
 else
-  echo "Assinatura: sem mariana-release.properties; o release sai com a chave de depuração."
+  echo "AVISO: sem mariana-release.properties; o release sai com a chave de depuração e não instala por cima do app publicado." >&2
 fi
 
 # O prebuild reescreve os scripts do package.json; o do repositório volta igual depois.
