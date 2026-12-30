@@ -192,7 +192,7 @@ Correções feitas na rodada de acessibilidade da F3:
 | As duas partes integradas | ✅ Pelo servidor; testado no PC |
 | Identidade visual comum | ✅ `shared/src/tokens.ts` nas duas partes |
 | Hierarquia clara e código organizado | 🟡 `shared/`, `server/`, `web/`, `mobile/`, `db/` |
-| README: nome e integrantes | 🟡 Nome feito; integrantes pendentes |
+| README: nome e autoria | ✅ Os nomes do grupo não são publicados aqui |
 | README: descrição e como a integração funciona | ✅ Com o desenho do fluxo |
 | README: rodar o app (passo a passo com o Expo Go e a URL pública) | ✅ Passos escritos, com a URL pública no ar |
 | README: testes | ✅ Os seis comandos (`npm test`, `npm run typecheck`, `npm run test:reflow -w web`, `npm run test:a11y -w web`, `npm run test:a11y -w mobile` e `npm run test:offline -w mobile`) e o que cada um cobre |
@@ -202,7 +202,7 @@ Correções feitas na rodada de acessibilidade da F3:
 
 | Item | Estado |
 | --- | --- |
-| Nomes completos e RMs em ordem alfabética | ⬜ Pendente com o grupo |
+| Nomes completos e RMs em ordem alfabética | Não são publicados neste repositório |
 | Problema e cidadã beneficiada, com a justificativa | 🟡 Rascunho escrito, com fontes conferidas; falta a revisão do grupo |
 | Jornada de cada ator, com o papel do app e da web em cada etapa | 🟡 Rascunho escrito |
 | Descrição da solução | 🟡 Rascunho escrito |
@@ -240,6 +240,6 @@ Correções feitas na rodada de acessibilidade da F3:
 | 7 | Acessibilidade e responsividade | Ver acessibilidade e reflow | 🟡 |
 | 8 | Qualidade técnica, código, deploy funcionando | 167 testes e typecheck, quatro verificadores de ponta a ponta, F3 revisada e publicada no servidor, no site e no app (18/11/2026) | ✅ |
 | 9 | ODS justificado | PDF | 🟡 |
-| 10 | GitHub e documentação | Repositório público, README, este checklist; faltam os integrantes no README | 🟡 |
+| 10 | GitHub e documentação | Repositório público, README e este checklist | ✅ |
 | 11 | Vídeo-pitch e argumentação | Roteiro | ⬜ |
 | 12 | Solução disruptiva | Liga a lei que já existe à equipe do bar; em duas buscas, não achamos ferramenta que faça esse elo (seção 2.2 do PDF) | 🟡 |

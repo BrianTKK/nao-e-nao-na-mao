@@ -12,13 +12,9 @@ Projeto da **Global Solution CitizenTech** (FIAP). Protótipo acadêmico, de nov
 | **Repositório (público)** | https://github.com/BrianTKK/nao-e-nao-na-mao |
 | **Documentos do projeto** | [`docs/ENTREGA.md`](docs/ENTREGA.md) · [`docs/NOTIFICACOES.md`](docs/NOTIFICACOES.md) · [`docs/DEPLOY.md`](docs/DEPLOY.md) |
 
-## Integrantes
+## Autoria
 
-Projeto feito em grupo.
-
-- Brian Henrique Dantas Portela
-
-Os outros nomes entram com a autorização de cada pessoa.
+Projeto feito em grupo na FIAP. Repositório mantido por Brian Henrique Dantas Portela.
 
 ## O problema e a solução
 
