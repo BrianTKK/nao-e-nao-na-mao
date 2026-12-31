@@ -6,7 +6,7 @@ O produto roda **local** (servidor, web compilada e app no Expo web). Nada vai �
 
 ## Clipes
 
-Um clipe por cena de `docs/pdf/Roteiro_Video.md`, mais o da integração. Todos prontos, cada um com a folha de marcação em `marcacao/<clipe>.md` (tempos, o que aparece, o som e a fala sugerida do roteiro).
+Um clipe por cena do roteiro do vídeo, mais o da integração. O roteiro, as imagens do PDF e o gerador ficam em `docs/pdf/`, uma pasta que ainda está em preparo e não faz parte do repositório; as folhas de marcação citam esse caminho. Todos prontos, cada um com a folha de marcação em `marcacao/<clipe>.md` (tempos, o que aparece, o som e a fala sugerida do roteiro).
 
 | Arquivo | Cena | Duração | O que mostra |
 | --- | --- | --- | --- |

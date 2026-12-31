@@ -22,6 +22,6 @@ mobile/scripts/build.local.sh
 *.apk
 *.aab
 
-# Conferência do PDF (geradas por docs/pdf/build-pdf.mjs --capturas)
-docs/pdf/capturas/
+# Documentos da entrega ainda em preparo (PDF, pitch e roteiro): ficam só na cópia local
+docs/pdf/
 docs/video/capturas/

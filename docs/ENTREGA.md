@@ -217,7 +217,7 @@ Correções feitas na rodada de acessibilidade da F3:
 | --- | --- |
 | Problema e cidadã | 🟡 Roteiro escrito; gravação do grupo |
 | Solução | 🟡 Roteiro escrito |
-| App e web funcionando juntos, com integração e motion | 🟡 Roteiro escrito e 13 clipes de demonstração gravados no PC, sem voz, para dublar (`docs/video/` e `docs/pdf/Mariana_Pitch_Video.pdf`). Para a tomada no celular, o APK `versionCode` 4 está no link público |
+| App e web funcionando juntos, com integração e motion | 🟡 Roteiro escrito e 13 clipes de demonstração gravados no PC, sem voz, para dublar (`docs/video/`). Para a tomada no celular, o APK `versionCode` 4 está no link público |
 | Justificativas de design, UX, motion e acessibilidade | 🟡 Roteiro escrito. No vídeo, não afirmar que o leitor de tela foi testado |
 
 ## Processo
